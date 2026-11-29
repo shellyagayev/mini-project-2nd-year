@@ -1,9 +1,3 @@
-# %% [markdown]
-# # Q1: Modeling and Analyzing Neural Spike Patterns
-# Cells are delimited with `# %%` so this file can be opened as a notebook
-# (VS Code / Jupytext) or run top to bottom as a plain script.
-
-# %%
 import os
 import numpy as np
 import matplotlib
@@ -14,32 +8,8 @@ from scipy import stats
 
 FIG_DIR = "figures"
 os.makedirs(FIG_DIR, exist_ok=True)
-DURATION = 5.0  # seconds (required by the assignment)
+DURATION = 5.0  # in seconds 
 SEED = 42
-
-# %% [markdown]
-# ## A. Constructing the models
-#
-# All three models are *renewal-style interval generators*: spike times are the
-# cumulative sum of inter-spike intervals (ISIs), which guarantees ordering
-# (ISIs > 0  =>  strictly increasing spike times). Spikes past T are discarded.
-#
-# | Neuron    | Deterministic part                  | Stochastic part                      | Controlling parameters |
-# |-----------|-------------------------------------|--------------------------------------|------------------------|
-# | Regular   | Fixed period 1/rate                 | Small Gaussian jitter (CV ~ 0.05)    | rate, jitter_cv        |
-# | Irregular | Mean rate                           | Exponential ISIs (Poisson process)   | rate                   |
-# | Bursting  | Structure (bursts of spikes)        | Burst count, spikes/burst, all gaps  | burst_rate, mean_spikes_per_burst, intra_isi, ... |
-#
-# Assumptions (explicit):
-# * Regular: ISI ~ Normal(1/r, (cv/r)^2), truncated to a small positive floor
-#   (refractory period). Nearly, but not exactly, periodic.
-# * Irregular: homogeneous Poisson process => ISI ~ Exponential(rate), CV = 1.
-# * Bursting: bursts begin after a long (exponential) inter-burst gap; each burst has
-#   1 + Poisson(k-1) spikes separated by short (Gamma) intra-burst ISIs.
-# * All neurons are stationary, and have an absolute refractory floor of 1 ms.
-# * All three are tuned to a similar mean rate (~20 Hz) so rate alone is not a
-#   fair discriminator -- this is the point of part B.
-
 REFRACTORY = 0.001  # 1 ms floor on any ISI
 
 
@@ -177,12 +147,6 @@ ax.legend(); ax.set_title("ISI distributions (log axis): bursting is bimodal")
 fig.tight_layout(); fig.savefig(f"{FIG_DIR}/q1_isi_log.png", dpi=150); plt.close(fig)
 
 # %% [markdown]
-# **Why these summaries?** Mean rate is nearly identical by design, so it cannot
-# separate the neurons. The CV of the ISI (std/mean) captures overall variability;
-# CV2 captures local variability; the Fano factor captures count variability across
-# time; the fraction of very short ISIs and ISI skew capture burstiness. The raster
-# shows temporal structure (clusters vs. even spacing), the ISI histogram shows the
-# shape of the interval distribution (narrow peak vs. exponential vs. bimodal).
 
 # %% [markdown]
 # ## C. Testing assumptions
@@ -205,9 +169,6 @@ assert np.allclose(np.diff(exact), 1 / 20.0)
 results["regular_constant_ISI"] = f"pass (CV={cv_reg:.3f}; exact when jitter=0)"
 
 # --- Check 3 (statistical): irregular neuron ISIs are exponential with CV ~ 1.
-# The 1 ms refractory floor clamps ~2% of ISIs, which slightly distorts a pure exponential.
-# By memorylessness, (ISI - floor) among ISIs above the floor is exactly Exponential, so we
-# KS-test that, plus check CV ~ 1 on the full ISI set.
 long_irr = simulate_irregular(duration=500, rng=np.random.default_rng(1))
 d = np.diff(long_irr)
 d_above = d[d > REFRACTORY + 1e-9] - REFRACTORY
@@ -261,10 +222,7 @@ results["duration_scaling"] = "rates by T: " + ", ".join(f"{T}s:{r:.1f}Hz" for T
 for k, v in results.items():
     print(f"[check] {k}: {v}")
 
-# %% [markdown]
-# ## D. Many realizations: what varies and what is stable?
 
-# %%
 N_REAL = 200
 rows = []
 for r in range(N_REAL):
@@ -316,19 +274,3 @@ for r in range(N_REAL):
     for name, t in sp.items():
         correct += classify(t) == name; total += 1
 print(f"Observation-only classifier accuracy on {total} fresh trains: {correct/total:.1%}")
-
-# %% [markdown]
-# ## Interpretation
-# * All three neurons fire at ~20 Hz, so mean rate alone cannot separate them.
-# * Regular: raster evenly spaced, ISI histogram is a narrow peak, CV ~ 0.05, CV2 ~ 0.06.
-# * Irregular (Poisson): ISI histogram is exponential, CV ~ 1, Fano factor ~ 1.
-# * Bursting: ISIs are bimodal (short intra-burst, long inter-burst), CV > 1, Fano factor > 1,
-#   a large fraction of ISIs < 15 ms yet the raster shows quiet gaps.
-# * Two realizations of the same stochastic model can look quite different in raster
-#   (especially bursting, where the number of bursts in 5 s is small, ~15), and the
-#   spike count fluctuates ~ +/- sqrt(N). What stays stable are the *distributional*
-#   statistics: CV_ISI, CV2, Fano factor, ISI shape.
-# * From real observations you would compute these statistics over as long a recording
-#   as possible (short recordings give noisy estimates), and compare the ISI shape.
-#   Caveat: a Poisson neuron with a time-varying rate can also have CV > 1, so one
-#   should additionally check CV2 or stationarity before calling it "bursting".
