@@ -7,10 +7,10 @@ This repository contains the code, figures, and documentation for Mini-Project #
 
 Repository Structure:
 
-MiniProject_1/
-├── README.md
-├── requirements.txt
-├── Q1_neural_spikes.ipynb
-├── Q2_laptop_analysis.ipynb
-├── AI_USAGE.md
-└── figures/
+MiniProject_1:
+README.md
+requirements.txt
+Q1_neural_spikes.ipynb
+Q2_laptop_analysis.ipynb
+AI_USAGE.md
+figures
