@@ -1,4 +1,3 @@
-a description should be here - will be edited later
 Mini-Project 1: From Data Generation to Scientific Analysis - Almog, Tzofnat and Shelly
 
 Overview
