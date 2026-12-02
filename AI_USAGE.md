@@ -1,16 +1,15 @@
-# AI Usage Documentation
+AI Usage Documentation
 
-## 1. AI Tools Used
-- **Tool(s):** *[e.g., Gemini, ChatGPT, GitHub Copilot]*
-- **Purpose:** *[e.g., Brainstorming modeling approaches, debugging plotting code, structuring documentation]*
+1. AI Tools Used:
+- Tools: Gemini, Claude.
+- Purpose: structure organization and help with script
 
-## 2. Tasks Delegated to AI
-- **Q1 (Neural Spikes):** *[e.g., Discussing how to structure the regular/irregular/bursting models, troubleshooting `matplotlib` raster plot formatting]*
-- **Q2 (Laptop EDA):** *[e.g., Getting syntax examples for `pandas` string extraction, brainstorming outlier detection methods]*
-- **Documentation:** *[e.g., Drafting templates for `README.md` and `requirements.txt`]*
+2. Tasks Delegated to AI
+- Q1 (Neural Spikes): how to structure the regular/irregular/bursting models, troubleshooting `matplotlib` raster plot formatting and the statistics.
+- Q2 (Laptop EDA): understanding the data, (more to come)
 
-## 3. Examples of Important AI-Generated Code or Suggestions
-- **Example 1 (Q1):** *[Briefly describe or paste a short snippet of key AI-assisted code/advice, e.g., using `np.cumsum` to convert generated ISIs into chronologically ordered spike times.]*
+3. Examples of Important AI-Generated Code or Suggestions
+- Example 1 (Q1):** *[Briefly describe or paste a short snippet of key AI-assisted code/advice, e.g., using `np.cumsum` to convert generated ISIs into chronologically ordered spike times.]*
 - **Example 2 (Q2):** *[Briefly describe or paste a short snippet, e.g., extracting `Storage type` from the `Memory` column.]*
 
 ## 4. How Results Were Verified
