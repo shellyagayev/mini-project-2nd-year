@@ -1,4 +1,5 @@
 Mini-Project 1: From Data Generation to Scientific Analysis - Almog, Tzofnat and Shelly
+note - most of the uploads to the git were made from one computer, all work was divided between the members
 
 Overview
 This repository contains the code, figures, and documentation for Mini-Project #1:
