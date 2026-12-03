@@ -6,15 +6,16 @@ AI Usage Documentation
 
 2. Tasks Delegated to AI:
 - Q1 (Neural Spikes): how to structure the regular/irregular/bursting models, troubleshooting `matplotlib` raster plot formatting and the statistics.
-- Q2 (Laptop EDA): understanding the data, (more to come)
+- Q2 (Laptop EDA): understanding the data, statistics.
 
 3. Examples of Important AI-Generated Code or Suggestions:
-- Example 1 (Q1): the statistical analysis of the firing (part B)
-- Example 2 (Q2): *[Briefly describe or paste a short snippet, e.g., extracting `Storage type` from the `Memory` column.]* - needs uptading!
+- Q1: the statistical analysis of the firing (part B)
+- Q2: to understand the data file and then analyse it (A and B)
 
 4. How Results Were Verified:
 - Q1 Verification: we checked that all generated ISIs were strictly positive, verified that the regular neuron had constant intervals, tested reproducibility with a fixed random seed, and visually inspected raster plots.
-- Q2 Verification: *[e.g., Checked unique values before and after OS mapping and `Storage type` extraction to confirm no rows were dropped or misclassified.]*
+- Q2 Verification: we checked with a cross-table (raw vs clean) and an independent check using a different column for the os-mapping, re-check of every row with a different method, plus one spot-checked unit conversion for storage, every figure was looked at, and the notebook was re-run from top to bottom.
 
 5. Challenged, Modified, or Independently Verified Output:
 - At first it gave negative results so we needed to modify for it so it will give strictly positive results.
+- 
