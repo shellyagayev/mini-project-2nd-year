@@ -18,4 +18,4 @@ AI Usage Documentation
 
 5. Challenged, Modified, or Independently Verified Output:
 - At first it gave negative results so we needed to modify for it so it will give strictly positive results.
-- 
+- Outlier rule - the global Tukey rule has a negative lower fence, so it can only flag expensive laptops, so we compared four definitions and decided to remove nothing.
